@@ -1,4 +1,6 @@
 import { NavLink } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
+import ThemeSwitcher from "./ThemeSwitcher";
 
 const links = [
   { to: "/", label: "Home" },
@@ -7,6 +9,8 @@ const links = [
 ];
 
 export default function Navbar() {
+  const { theme } = useTheme();
+
   return (
     <header className="navbar">
       <div className="brand-block">
@@ -15,20 +19,26 @@ export default function Navbar() {
           Alex Rivera
         </NavLink>
       </div>
-      <nav aria-label="Primary navigation" className="nav-links">
-        {links.map((link) => (
-          <NavLink
-            key={link.to}
-            to={link.to}
-            end={link.to === "/"}
-            className={({ isActive }) =>
-              isActive ? "nav-link nav-link-active" : "nav-link"
-            }
-          >
-            {link.label}
-          </NavLink>
-        ))}
-      </nav>
+      <div className="nav-side">
+        <nav aria-label="Primary navigation" className="nav-links">
+          {links.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={({ isActive }) =>
+                isActive ? "nav-link nav-link-active" : "nav-link"
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="theme-panel">
+          <span className="theme-label">{`Theme: ${theme}`}</span>
+          <ThemeSwitcher />
+        </div>
+      </div>
     </header>
   );
 }

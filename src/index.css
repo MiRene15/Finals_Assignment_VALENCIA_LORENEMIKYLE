@@ -1,9 +1,5 @@
 :root {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  color: #162126;
-  background:
-    radial-gradient(circle at top left, rgba(255, 210, 161, 0.75), transparent 30%),
-    linear-gradient(180deg, #f6efe4 0%, #f7f5ef 55%, #eef4f5 100%);
   line-height: 1.5;
   font-weight: 400;
   text-rendering: optimizeLegibility;
@@ -23,6 +19,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: transparent;
 }
 
 a {
@@ -30,8 +27,94 @@ a {
   text-decoration: none;
 }
 
+button {
+  font: inherit;
+}
+
 #root {
   min-height: 100vh;
+}
+
+.theme-root {
+  --page-text: #ecf4ff;
+  --muted-text: #bfd1df;
+  --accent: #7dd3fc;
+  --accent-strong: #0f172a;
+  --accent-contrast: #eff6ff;
+  --panel-bg: rgba(9, 17, 32, 0.78);
+  --panel-border: rgba(125, 211, 252, 0.16);
+  --panel-shadow: rgba(1, 4, 12, 0.34);
+  --nav-bg: rgba(6, 12, 25, 0.86);
+  --surface-soft: rgba(125, 211, 252, 0.09);
+  --accent-wash: linear-gradient(180deg, rgba(16, 28, 53, 0.95), rgba(15, 23, 42, 0.92));
+  --hero-gradient: linear-gradient(135deg, #38bdf8, #0f172a);
+  --page-background:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.28), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(96, 165, 250, 0.18), transparent 26%),
+    linear-gradient(180deg, #020617 0%, #0f172a 100%);
+  min-height: 100vh;
+  color: var(--page-text);
+  background: var(--page-background);
+  transition:
+    background 220ms ease,
+    color 220ms ease;
+}
+
+.theme-midnight {
+  --page-text: #ecf4ff;
+  --muted-text: #bfd1df;
+  --accent: #7dd3fc;
+  --accent-strong: #0f172a;
+  --accent-contrast: #eff6ff;
+  --panel-bg: rgba(9, 17, 32, 0.78);
+  --panel-border: rgba(125, 211, 252, 0.16);
+  --panel-shadow: rgba(1, 4, 12, 0.34);
+  --nav-bg: rgba(6, 12, 25, 0.86);
+  --surface-soft: rgba(125, 211, 252, 0.09);
+  --accent-wash: linear-gradient(180deg, rgba(16, 28, 53, 0.95), rgba(15, 23, 42, 0.92));
+  --hero-gradient: linear-gradient(135deg, #38bdf8, #0f172a);
+  --page-background:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.28), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(96, 165, 250, 0.18), transparent 26%),
+    linear-gradient(180deg, #020617 0%, #0f172a 100%);
+}
+
+.theme-emerald {
+  --page-text: #0e241d;
+  --muted-text: #34574d;
+  --accent: #0f9f6e;
+  --accent-strong: #0b3b2e;
+  --accent-contrast: #f4fff9;
+  --panel-bg: rgba(248, 255, 252, 0.88);
+  --panel-border: rgba(15, 159, 110, 0.18);
+  --panel-shadow: rgba(10, 60, 42, 0.12);
+  --nav-bg: rgba(248, 255, 252, 0.86);
+  --surface-soft: rgba(15, 159, 110, 0.08);
+  --accent-wash: linear-gradient(180deg, rgba(220, 252, 231, 0.88), rgba(240, 253, 244, 0.96));
+  --hero-gradient: linear-gradient(135deg, #065f46, #10b981);
+  --page-background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.26), transparent 28%),
+    radial-gradient(circle at 80% 20%, rgba(110, 231, 183, 0.22), transparent 22%),
+    linear-gradient(180deg, #effcf5 0%, #dff6ea 55%, #f5fdf8 100%);
+}
+
+.theme-solar {
+  --page-text: #3d2806;
+  --muted-text: #745934;
+  --accent: #d97706;
+  --accent-strong: #7c2d12;
+  --accent-contrast: #fff7ed;
+  --panel-bg: rgba(255, 250, 240, 0.92);
+  --panel-border: rgba(217, 119, 6, 0.18);
+  --panel-shadow: rgba(120, 53, 15, 0.11);
+  --nav-bg: rgba(255, 251, 241, 0.88);
+  --surface-soft: rgba(245, 158, 11, 0.1);
+  --accent-wash: linear-gradient(180deg, rgba(255, 237, 213, 0.92), rgba(254, 249, 195, 0.9));
+  --hero-gradient: linear-gradient(135deg, #f59e0b, #b45309);
+  --page-background:
+    radial-gradient(circle at top left, rgba(251, 191, 36, 0.34), transparent 24%),
+    radial-gradient(circle at right 20%, rgba(249, 115, 22, 0.16), transparent 26%),
+    linear-gradient(180deg, #fff7ed 0%, #fffbeb 58%, #fffbf2 100%);
 }
 
 .site-shell {
@@ -58,11 +141,11 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  border: 1px solid rgba(22, 33, 38, 0.12);
+  border: 1px solid var(--panel-border);
   border-radius: 1.5rem;
-  background: rgba(255, 252, 247, 0.82);
+  background: var(--nav-bg);
   backdrop-filter: blur(12px);
-  box-shadow: 0 18px 50px rgba(22, 33, 38, 0.08);
+  box-shadow: 0 18px 50px var(--panel-shadow);
 }
 
 .brand-block {
@@ -79,11 +162,18 @@ a {
 
 .eyebrow {
   margin: 0;
-  color: #bd5f28;
+  color: var(--accent);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.nav-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
 }
 
 .nav-links {
@@ -96,7 +186,7 @@ a {
   padding: 0.7rem 1rem;
   border-radius: 999px;
   font-weight: 600;
-  color: #3e4d52;
+  color: var(--muted-text);
   transition:
     transform 180ms ease,
     background-color 180ms ease,
@@ -105,12 +195,57 @@ a {
 
 .nav-link:hover {
   transform: translateY(-1px);
-  background: rgba(22, 33, 38, 0.06);
+  background: var(--surface-soft);
 }
 
 .nav-link-active {
-  background: #162126;
-  color: #fff8ef;
+  background: var(--accent-strong);
+  color: var(--accent-contrast);
+}
+
+.theme-panel {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.theme-label {
+  color: var(--muted-text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.theme-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.theme-pill {
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--page-text);
+  padding: 0.45rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.theme-pill:hover {
+  transform: translateY(-1px);
+  background: var(--surface-soft);
+}
+
+.theme-pill-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .page-stack {
@@ -122,10 +257,10 @@ a {
 .content-card,
 .not-found,
 .footer {
-  border: 1px solid rgba(22, 33, 38, 0.12);
+  border: 1px solid var(--panel-border);
   border-radius: 1.75rem;
-  background: rgba(255, 252, 247, 0.9);
-  box-shadow: 0 18px 50px rgba(22, 33, 38, 0.08);
+  background: var(--panel-bg);
+  box-shadow: 0 18px 50px var(--panel-shadow);
 }
 
 .hero-card {
@@ -150,8 +285,13 @@ a {
 .not-found p,
 .footer p {
   margin: 0;
-  color: #506167;
+  color: var(--muted-text);
   font-size: 1rem;
+}
+
+.theme-summary {
+  margin-top: 1rem;
+  font-weight: 600;
 }
 
 .hero-stats {
@@ -162,8 +302,8 @@ a {
 .hero-stats div {
   padding: 1rem 1.1rem;
   border-radius: 1.2rem;
-  background: linear-gradient(135deg, #162126, #30434a);
-  color: #fff8ef;
+  background: var(--hero-gradient);
+  color: var(--accent-contrast);
 }
 
 .hero-stats strong {
@@ -204,13 +344,13 @@ a {
 }
 
 .accent-card {
-  background: linear-gradient(180deg, rgba(255, 239, 214, 0.95), rgba(245, 251, 251, 0.95));
+  background: var(--accent-wash);
 }
 
 .bullet-list {
   margin: 0;
   padding-left: 1.2rem;
-  color: #36484d;
+  color: var(--page-text);
 }
 
 .bullet-list li + li {
@@ -233,14 +373,14 @@ a {
   min-width: 2.5rem;
   padding: 0.4rem 0.7rem;
   border-radius: 999px;
-  background: #162126;
-  color: #fff8ef;
+  background: var(--accent-strong);
+  color: var(--accent-contrast);
   font-weight: 700;
   text-align: center;
 }
 
 .contact-value {
-  color: #162126;
+  color: var(--page-text);
   font-weight: 700;
 }
 
@@ -254,8 +394,8 @@ a {
   margin-top: 1.2rem;
   padding: 0.85rem 1.2rem;
   border-radius: 999px;
-  background: #bd5f28;
-  color: #fff8ef;
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-weight: 700;
 }
 
@@ -286,6 +426,12 @@ a {
     align-items: flex-start;
   }
 
+  .nav-side,
+  .theme-panel {
+    width: 100%;
+    align-items: flex-start;
+  }
+
   .site-main {
     width: min(1120px, calc(100% - 1rem));
     padding-top: 1.25rem;
@@ -308,5 +454,10 @@ a {
   .nav-link {
     flex: 1 1 calc(50% - 0.65rem);
     text-align: center;
+  }
+
+  .theme-panel {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

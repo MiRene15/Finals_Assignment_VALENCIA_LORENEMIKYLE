@@ -1,3 +1,5 @@
+import { useTheme } from "../context/ThemeContext";
+
 type HeroSectionProps = {
   title: string;
   subtitle: string;
@@ -9,12 +11,17 @@ export default function HeroSection({
   subtitle,
   description,
 }: HeroSectionProps) {
+  const { theme } = useTheme();
+
   return (
     <section className="hero-card">
       <div>
         <p className="eyebrow">{subtitle}</p>
         <h1>{title}</h1>
         <p className="hero-description">{description}</p>
+        <p className="theme-summary">
+          {`Currently previewing the ${theme} theme across the site.`}
+        </p>
       </div>
       <div className="hero-stats">
         <div>
