@@ -343,6 +343,10 @@ button {
   font-size: 1.3rem;
 }
 
+.form-copy {
+  margin-bottom: 1rem !important;
+}
+
 .accent-card {
   background: var(--accent-wash);
 }
@@ -382,6 +386,109 @@ button {
 .contact-value {
   color: var(--page-text);
   font-weight: 700;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-field span,
+.modal-message span {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--muted-text);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  border: 1px solid var(--panel-border);
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--page-text);
+  outline: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.theme-midnight .form-field input,
+.theme-midnight .form-field textarea {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.field-error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.submit-button {
+  width: fit-content;
+  padding: 0.85rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.submit-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.modal-card {
+  width: min(100%, 36rem);
+  padding: 1.6rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 1.5rem;
+  background: var(--panel-bg);
+  box-shadow: 0 22px 60px var(--panel-shadow);
+}
+
+.modal-card h2 {
+  margin-top: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.modal-message {
+  margin-bottom: 1.2rem;
+  padding: 1rem;
+  border-radius: 1.15rem;
+  background: var(--accent-wash);
+}
+
+.modal-message p {
+  margin-top: 0.45rem !important;
 }
 
 .not-found {
